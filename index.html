@@ -123,7 +123,7 @@
     </h1>
     <nav aria-label="切換作品版本">
       <div class="model">
-        <a id="chosen" class="quick" href="#astra">6.3 Astra</a>
+        <a id="chosen" class="quick" href="#astra-6-3">6.3 Astra</a>
         <button type="button" id="switcher" aria-label="選擇模型" title="選擇模型" aria-controls="models" aria-expanded="false">
           <svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="m4 7 5 5 5-5"/>
@@ -148,13 +148,13 @@
     // and https://developers.openai.com/api/docs/changelog
     // After publishing a model's own <folder>/index.html, change its ready flag to true.
     const models = [
-      { id: 'astra',     folder: '6.3 Astra', released: '2026-12-11', ready: true  },
+      { id: 'astra-6-3', folder: '6.3 Astra', released: '2026-12-11', ready: true  },
       { id: 'astra-6-2', folder: '6.2 Astra', released: '2026-11-17', ready: false },
       { id: 'sol-6-2',   folder: '6.2 Sol',   released: '2026-11-17', ready: true  },
       { id: 'terra-6-1', folder: '6.1 Terra', released: '2026-10-26', ready: true  },
       { id: 'sol-6-1',   folder: '6.1 Sol',   released: '2026-09-29', ready: false },
       { id: 'sol-6',     folder: '6 Sol',     released: '2026-09-22', ready: false },
-      { id: 'luna-6',    folder: '6 Luna',    released: '2026-09-22', ready: false },
+      { id: 'luna-6',    folder: '6 Luna',    released: '2026-09-22', ready: true  },
       { id: 'astra-6',   folder: '6 Astra',   released: '2026-09-03', ready: true  },
       { id: 'luna-5-6',  folder: '5.6 Luna',  released: '2026-07-09', ready: true  }
     ].sort((a, b) => b.released.localeCompare(a.released));
