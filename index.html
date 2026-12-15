@@ -31,14 +31,59 @@
     h1 { margin: 0; gap: 11px; font-size: 17px; white-space: nowrap; letter-spacing: .09em; }
     h1 svg { width: 40px; height: 40px; }
     small { display: block; font-size: 9px; margin-top: 4px; color: #487078; letter-spacing: .17em; text-transform: uppercase; }
+    header { position: relative; }
     nav { padding: 3px; border-radius: 30px; background: #e6eeea; }
-    a { color: inherit; text-decoration: none; justify-content: center; white-space: nowrap; touch-action: manipulation; }
-    a:focus-visible { outline: 3px solid #bc5b17; outline-offset: 2px; }
-    nav a { min-width: 90px; min-height: 38px; padding: 0 18px; font-weight: 650; border-radius: 24px; }
-    nav a[aria-current] { background: #144d55; color: white; }
+    a, button { color: inherit; text-decoration: none; justify-content: center; white-space: nowrap; touch-action: manipulation; }
+    button { display: flex; align-items: center; padding: 0; font: inherit; border: 0; background: none; cursor: pointer; }
+    :is(a,button):focus-visible { outline: 3px solid #bc5b17; outline-offset: 1px; }
+    .model, .dot { display: flex; align-items: center; border-radius: 24px; }
+    .quick { min-height: 38px; padding: 0 18px; font-weight: 650; }
+    .dot { min-width: 76px; }
+    #chosen { border-radius: 24px 0 0 24px; padding-right: 9px; }
+    .model.selected, .dot[aria-current] { background: #144d55; color: white; }
+    #switcher { height: 38px; width: 40px; border-radius: 0 24px 24px 0; }
+    #switcher svg { width: 100%; height: 17px; padding: 0 12px 0 9px; border-left: 1px solid #779a99; }
+    #switcher[aria-expanded="true"] path { transform: rotate(180deg); transform-origin: center; }
+    #models {
+      position: absolute;
+      z-index: 1;
+      left: 50%;
+      top: calc(100% + 6px);
+      transform: translateX(-50%);
+      width: min(352px, 100vw - 20px);
+      max-height: calc(100vh - 85px);
+      max-height: calc(100dvh - 85px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      overflow: auto;
+      overscroll-behavior: contain;
+      border: 1px solid #143e461f;
+      border-radius: 16px;
+      padding: 7px;
+      box-shadow: 0 10px 40px #143e462b, 0 1px 4px #143e461a;
+      background: #fafbf6;
+      color: #143e46;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 95px 51px;
+      align-items: center;
+      width: 100%;
+      min-height: 42px;
+      padding: 0 11px;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 650;
+      border-radius: 9px;
+    }
+    .row time, .row span { font-size: 12px; font-weight: 500; }
+    .row time { font-variant-numeric: tabular-nums; }
+    .row span:last-child { text-align: right; }
+    .row:disabled, .legend { color: #596d70; opacity: 1; cursor: default; }
+    .legend { min-height: 32px; }
+    .row[aria-current] { background: #dcece4; color: #144d55; }
+    .row[aria-current] span { font-weight: 700; }
     .direct { justify-self: end; min-width: 40px; min-height: 42px; border-radius: 9px; gap: 7px; font-size: 13px; font-weight: 600; }
     @media (hover:hover) {
-      nav a:not([aria-current]):hover { background: #d0e1dc; }
+      .quick:hover, #switcher:hover, a.row:hover { background-color: #55968d38; }
       .direct:hover { color: #00727d; text-decoration: underline; }
     }
     main { min-width: 0; min-height: 0; }
@@ -52,10 +97,15 @@
       h1 { font-size: 15px; gap: 6px; letter-spacing: .025em; }
       h1 svg { width: 28px; height: 28px; }
       small, .direct span { display: none; }
-      nav a { font-size: 13px; padding: 0 13px; min-width: 62px; }
+      .quick { font-size: 13px; padding: 0 12px; }
+      .dot { min-width: 52px; }
     }
-    @media (max-width: 355px) { h1 svg { display: none; } }
-    @media (max-width: 298px) { h1 { display: none; } header { grid-template-columns: 1fr auto; } nav a { flex: 1; } }
+    @media (max-width: 367px) { h1 svg { display: none; } }
+    @media (max-width: 315px) {
+      h1 span { display: none; }
+      h1 svg { display: block; }
+      .row { grid-template-columns: 1fr 82px 48px; padding: 0 6px; font-size: 13px; }
+    }
   </style>
 </head>
 <body>
@@ -72,8 +122,18 @@
       <span>太陽雨漁港<small lang="en">Sunshower Harbor</small></span>
     </h1>
     <nav aria-label="切換作品版本">
-      <a href="#astra" data-src="./6.3%20Astra/index.html" aria-current="page">6.3 Astra</a>
-      <a href="#dot" data-src="./dot/index.html">Dot</a>
+      <div class="model">
+        <a id="chosen" class="quick" href="#astra">6.3 Astra</a>
+        <button type="button" id="switcher" aria-label="選擇模型" title="選擇模型" aria-controls="models" aria-expanded="false">
+          <svg viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m4 7 5 5 5-5"/>
+          </svg>
+        </button>
+      </div>
+      <div id="models" role="group" aria-label="依模型發布日期由新到舊" hidden>
+        <div class="row legend" aria-hidden="true"><span>模型</span><span>發布日期 ↓</span><span>作品</span></div>
+      </div>
+      <a class="quick dot" href="#dot">Dot</a>
     </nav>
     <a class="direct" href="./6.3%20Astra/index.html" target="_blank" rel="noopener" aria-label="在新分頁單獨開啟目前版本" title="在新分頁單獨開啟目前版本">
       <span>單獨開啟</span>
@@ -84,30 +144,104 @@
   </header>
   <main></main>
   <script>
-    const versions = [...document.querySelectorAll('nav a')];
+    // Release dates: https://openai.com/research/index/release/
+    // and https://developers.openai.com/api/docs/changelog
+    // After publishing a model's own <folder>/index.html, change its ready flag to true.
+    const models = [
+      { id: 'astra',     folder: '6.3 Astra', released: '2026-12-11', ready: true  },
+      { id: 'astra-6-2', folder: '6.2 Astra', released: '2026-11-17', ready: false },
+      { id: 'sol-6-2',   folder: '6.2 Sol',   released: '2026-11-17', ready: false },
+      { id: 'terra-6-1', folder: '6.1 Terra', released: '2026-10-26', ready: false },
+      { id: 'sol-6-1',   folder: '6.1 Sol',   released: '2026-09-29', ready: false },
+      { id: 'sol-6',     folder: '6 Sol',     released: '2026-09-22', ready: false },
+      { id: 'luna-6',    folder: '6 Luna',    released: '2026-09-22', ready: false },
+      { id: 'astra-6',   folder: '6 Astra',   released: '2026-09-03', ready: false },
+      { id: 'luna-5-6',  folder: '5.6 Luna',  released: '2026-07-09', ready: false }
+    ].sort((a, b) => b.released.localeCompare(a.released));
+
+    const menu = document.querySelector('#models');
+    const toggle = document.querySelector('#switcher');
+    const chosen = document.querySelector('#chosen');
+    const dot = document.querySelector('.dot');
     const direct = document.querySelector('.direct');
     const stage = document.querySelector('main');
+    const available = models.filter(model => model.ready);
+    let lastModel = available[0];
+
+    function showMenu(open) {
+      menu.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open) menu.scrollTop = 0;
+    }
+
+    for (const model of models) {
+      const option = document.createElement(model.ready ? 'a' : 'button');
+      option.className = 'row';
+      option.textContent = model.folder;
+      if (model.ready) {
+        option.href = '#' + model.id;
+        option.addEventListener('click', () => {
+          showMenu(false);
+          if (option.hasAttribute('aria-current')) stage.firstChild.contentWindow.focus();
+        });
+      } else {
+        option.disabled = true;
+      }
+      const date = document.createElement('time');
+      date.dateTime = date.textContent = model.released;
+      const status = document.createElement('span');
+      status.textContent = model.ready ? '可切換' : '待完成';
+      option.append(date, status);
+      menu.append(option);
+    }
+
+    toggle.addEventListener('click', () => showMenu(menu.hidden));
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target) && !toggle.contains(event.target)) showMenu(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !menu.hidden) {
+        showMenu(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('focusin', event => {
+      if (!menu.contains(event.target) && event.target !== toggle) showMenu(false);
+    });
+    window.addEventListener('blur', () => showMenu(false));
 
     function selectVersion() {
-      const selected = versions.find(link => link.hash === location.hash) || versions[0];
-      const source = selected.dataset.src;
+      showMenu(false);
+      const isDot = location.hash === '#dot';
+      if (!isDot) lastModel = available.find(m => '#' + m.id === location.hash) || available[0];
+      const folder = isDot ? 'dot' : lastModel.folder;
+      const source = './' + encodeURIComponent(folder) + '/index.html';
       if (stage.firstChild?.getAttribute('src') === source) return;
-      for (const link of versions) link.removeAttribute('aria-current');
-      selected.setAttribute('aria-current', 'page');
-      direct.href = source;
-      document.title = '太陽雨漁港 · ' + selected.textContent;
 
-      // Only the selected scene should use a WebGL context or animate.
+      chosen.href = '#' + lastModel.id;
+      chosen.textContent = lastModel.folder;
+      chosen.parentElement.classList.toggle('selected', !isDot);
+      for (const link of [chosen, dot, ...menu.querySelectorAll('a')]) {
+        const selected = link.hash === (isDot ? '#dot' : chosen.hash);
+        if (selected) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+        if (link.parentElement === menu) link.lastChild.textContent = selected ? '顯示中' : '可切換';
+      }
+      direct.href = source;
+      document.title = '太陽雨漁港 · ' + (isDot ? 'Dot' : lastModel.folder);
+
+      // Only the selected scene should animate or hold a WebGL context.
       const frame = document.createElement('iframe');
       frame.title = document.title;
       frame.src = source;
       frame.addEventListener('load', () => {
-        if (frame.isConnected && !document.querySelector('a:focus-visible')) {
+        if (frame.isConnected && menu.hidden && document.activeElement !== toggle) {
           frame.contentWindow.focus();
         }
       });
       stage.replaceChildren(frame);
     }
+
     window.addEventListener('hashchange', selectVersion);
     selectVersion();
   </script>
