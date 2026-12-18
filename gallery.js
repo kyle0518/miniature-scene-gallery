@@ -28,6 +28,8 @@ function resolve(hash) {
 }
 
 function option(text,id) { return new Option(text,id); }
+const modelName = (scene,model) => scene.modelLabels?.[model.id] ?? model.name;
+const releaseLabel = model => model.released ?? '發布日未公開';
 function navigate(scene,modelId){ location.hash = scene.id + '/' + modelId; }
 
 function selectVersion() {
@@ -39,7 +41,7 @@ function selectVersion() {
 
   if (activeScene !== scene) {
     versionSelect.replaceChildren(...models.filter(model => hasModel(scene,model.id)).map(model =>
-      option(scene.modelLabels?.[model.id] ?? (model.released ? model.name + ' · ' + model.released : model.name), model.id)
+      option(modelName(scene,model) + ' · ' + releaseLabel(model), model.id)
     ));
     versionSelect.disabled = versionSelect.options.length === 1;
   }
@@ -47,7 +49,7 @@ function selectVersion() {
   lastSelected.set(scene.id,selectedId);
   sceneSelect.value = scene.id;
   versionSelect.value = selectedId;
-  const title = scene.title + ' · ' + selected.name;
+  const title = scene.title + ' · ' + modelName(scene,selected);
   document.title = title + '｜微縮場景展廳';
   current.textContent = '正在展示：' + title;
   direct.href = source;
