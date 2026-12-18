@@ -37,7 +37,9 @@ function selectVersion() {
   const selectedId = hasModel(scene,modelId) ? modelId :
     lastSelected.get(scene.id) || scene.defaultModel;
   const selected = byModel.get(selectedId);
-  const source = route(['scenes',scene.id,selectedId,'index.html'].join('/'));
+  const baseSource = route(['scenes',scene.id,selectedId,'index.html'].join('/'));
+  const revision = scene.revisions?.[selectedId];
+  const source = revision ? baseSource + '?v=' + encodeURIComponent(revision) : baseSource;
 
   if (activeScene !== scene) {
     versionSelect.replaceChildren(...models.filter(model => hasModel(scene,model.id)).map(model =>
