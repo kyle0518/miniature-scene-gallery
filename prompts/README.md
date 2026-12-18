@@ -6,7 +6,7 @@
 | --- | --- |
 | 太陽雨漁港 | [太陽雨中的小漁港堤岸](sunshower-harbor.zh-Hant.md) |
 | 秋庭觀星畫室 | [秋日神社旁的觀星畫室](autumn-stargazing-studio.zh-Hant.md) |
-| 臨海天橋（藍調時刻） | [藍調時刻的臨海天橋](blue-hour-coastal-footbridge.zh-Hant.md) |
+| 臨海天橋 | [藍調時刻的臨海天橋](blue-hour-coastal-footbridge.zh-Hant.md) |
 | 山腳商店街 | [雨剛停的山腳商店街](after-rain-foothill-shopping-street.zh-Hant.md) |
 | 朱簾喫茶 | [巷弄內的日式咖啡館](alley-kissaten.zh-Hant.md) |
 
