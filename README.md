@@ -44,8 +44,8 @@ catalog.js                    # 場景與模型索引
 
 分享連結用 `#<scene-id>/<model-id>`，例如 `#harbor/sol-6-2`、`#stargazing-studio/dot`。舊漁港錨點（例如 `#dot`、`#astra-6-3`）仍可開啟。在目前的 GitHub Pages 站址下，舊漁港資料夾的作品直連，也會由相容頁轉至新位置；請勿更改既有 ID。
 
-太陽雨漁港與秋庭觀星畫室題面出自 [AI All-Round Bench](https://github.com/Wendystar0628/AI-All-Round-Bench)，依 [MIT 授權](prompts/LICENSE) 收錄。臨海天橋為本儲存庫的原創題面。
+太陽雨漁港與秋庭觀星畫室題面出自 [AI All-Round Bench](https://github.com/Wendystar0628/AI-All-Round-Bench)，依 [MIT 授權](prompts/LICENSE) 收錄。
 
-山腳商店街為本儲存庫的原創題面，以懷舊水彩刻畫雨停後的街面、店屋內外、山坡與三個觀景點。
+山腳商店街以懷舊水彩刻畫雨停後的街面、店屋內外、山坡與三個觀景點。
 
-朱簾喫茶為原創題面，以漫畫式平塗和朱紅點色描繪日式巷弄咖啡館，逐項規範門面、室內陳設、材質、動效與運鏡。
+朱簾喫茶以漫畫式平塗和朱紅點色描繪日式巷弄咖啡館，逐項規範門面、室內陳設、材質、動效與運鏡。
