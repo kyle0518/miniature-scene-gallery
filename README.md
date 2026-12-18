@@ -9,6 +9,7 @@
 | 太陽雨漁港 | 原有 10 個版本，含 Dot | [太陽雨中的小漁港堤岸](prompts/sunshower-harbor.zh-Hant.md) |
 | 秋庭觀星畫室 | Dot 互動預覽，可切換全景、畫室、神社和水池 | [秋日神社旁的觀星畫室](prompts/autumn-stargazing-studio.zh-Hant.md) |
 | 臨海天橋（藍調時刻） | 題面已收錄，尚無展示版本 | [藍調時刻的臨海天橋](prompts/blue-hour-coastal-footbridge.zh-Hant.md) |
+| 山腳商店街 | 僅有題面，尚無互動展示 | [雨剛停的山腳商店街](prompts/after-rain-foothill-shopping-street.zh-Hant.md) |
 
 ## 在本機開啟
 
@@ -43,3 +44,5 @@ catalog.js                    # 場景與模型索引
 分享連結用 `#<scene-id>/<model-id>`，例如 `#harbor/sol-6-2`、`#stargazing-studio/dot`。舊漁港錨點（例如 `#dot`、`#astra-6-3`）仍可開啟。在目前的 GitHub Pages 站址下，舊漁港資料夾的作品直連，也會由相容頁轉至新位置；請勿更改既有 ID。
 
 太陽雨漁港與秋庭觀星畫室題面出自 [AI All-Round Bench](https://github.com/Wendystar0628/AI-All-Round-Bench)，依 [MIT 授權](prompts/LICENSE) 收錄。臨海天橋為本儲存庫的原創題面。
+
+山腳商店街為本儲存庫的原創題面，以懷舊水彩刻畫雨停後的街面、店屋內外、山坡與三個觀景點。
