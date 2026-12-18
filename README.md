@@ -10,6 +10,7 @@
 | 秋庭觀星畫室 | Dot 互動預覽，可切換全景、畫室、神社和水池 | [秋日神社旁的觀星畫室](prompts/autumn-stargazing-studio.zh-Hant.md) |
 | 臨海天橋（藍調時刻） | 題面已收錄，尚無展示版本 | [藍調時刻的臨海天橋](prompts/blue-hour-coastal-footbridge.zh-Hant.md) |
 | 山腳商店街 | 僅有題面，尚無互動展示 | [雨剛停的山腳商店街](prompts/after-rain-foothill-shopping-street.zh-Hant.md) |
+| 朱簾喫茶（日式巷弄咖啡館） | 只收錄題面，尚無互動展示 | [朱簾喫茶](prompts/alley-kissaten.zh-Hant.md) |
 
 ## 在本機開啟
 
@@ -46,3 +47,5 @@ catalog.js                    # 場景與模型索引
 太陽雨漁港與秋庭觀星畫室題面出自 [AI All-Round Bench](https://github.com/Wendystar0628/AI-All-Round-Bench)，依 [MIT 授權](prompts/LICENSE) 收錄。臨海天橋為本儲存庫的原創題面。
 
 山腳商店街為本儲存庫的原創題面，以懷舊水彩刻畫雨停後的街面、店屋內外、山坡與三個觀景點。
+
+朱簾喫茶為原創題面，以漫畫式平塗和朱紅點色描繪日式巷弄咖啡館，逐項規範門面、室內陳設、材質、動效與運鏡。
