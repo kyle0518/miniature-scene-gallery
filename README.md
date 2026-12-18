@@ -7,7 +7,7 @@
 | 場景 | 展示 | 繁中提示詞 |
 | --- | --- | --- |
 | 太陽雨漁港 | 原有 10 個版本，含 Dot | [太陽雨中的小漁港堤岸](prompts/sunshower-harbor.zh-Hant.md) |
-| 秋庭觀星畫室 | Dot 互動預覽與 [6.1 Terra Ultra](https://kyle0518.github.io/miniature-scene-gallery/#stargazing-studio/terra-6-1) | [秋日神社旁的觀星畫室](prompts/autumn-stargazing-studio.zh-Hant.md) |
+| 秋庭觀星畫室 | Dot 互動預覽 | [秋日神社旁的觀星畫室](prompts/autumn-stargazing-studio.zh-Hant.md) |
 | 臨海天橋 | 題面已收錄，尚無展示版本 | [藍調時刻的臨海天橋](prompts/blue-hour-coastal-footbridge.zh-Hant.md) |
 | 山腳商店街 | 僅有題面，尚無互動展示 | [雨剛停的山腳商店街](prompts/after-rain-foothill-shopping-street.zh-Hant.md) |
 | 朱簾喫茶（日式巷弄咖啡館） | 只收錄題面，尚無互動展示 | [朱簾喫茶](prompts/alley-kissaten.zh-Hant.md) |
