@@ -6,7 +6,7 @@ const scenes = galleryCatalog.scenes;
 const byScene = new Map(scenes.map(scene => [scene.id, scene]));
 const byModel = new Map(models.map(model => [model.id, model]));
 const legacyScene = byScene.get('harbor');
-const hasModel = (scene,id) => Object.hasOwn(scene.entries,id);
+const hasModel = (scene,id) => scene.models.includes(id);
 
 const route = path => './' + path.split('/').map(encodeURIComponent).join('/');
 const sceneSelect = document.querySelector('#scene');
@@ -35,7 +35,7 @@ function selectVersion() {
   const selectedId = hasModel(scene,modelId) ? modelId :
     lastSelected.get(scene.id) || scene.defaultModel;
   const selected = byModel.get(selectedId);
-  const source = route(scene.entries[selectedId]);
+  const source = route(['scenes',scene.id,selectedId,'index.html'].join('/'));
 
   if (activeScene !== scene) {
     versionSelect.replaceChildren(...models.filter(model => hasModel(scene,model.id)).map(model =>

@@ -13,15 +13,32 @@
 
 在專案根目錄執行 `python3 -m http.server 8000`，再開啟 [本機展示](http://localhost:8000/)。GitHub Pages 使用同一份靜態檔案，不需要另外部署後端。太陽雨漁港的既有版本可點一下場景後使用 **Space** 自動導覽、**Home** 回到預設視角（依版本支援）。
 
+## 目錄結構
+
+```text
+scenes/
+├── harbor/                  # 太陽雨漁港
+│   ├── astra-6-3/index.html
+│   ├── sol-6-2/index.html
+│   └── dot/index.html        # 其他版本同樣各有一個資料夾
+└── stargazing-studio/        # 秋庭觀星畫室
+    └── dot/index.html
+prompts/                      # 每個場景共用的繁中提示詞
+vendor/                       # 可跨作品共用的第三方函式庫
+catalog.js                    # 場景與模型索引
+```
+
+[瀏覽全部作品](scenes/)。
+
 ## 新增場景或模型
 
 所有作品以 **場景 × 模型** 登錄。同一模型可以展示多個場景；同一場景下各模型的作品分開放置，共用一份題面。
 
-1. 新作品放在 `scenes/<scene-id>/<model-id>/index.html`，同目錄放作品的 JS、CSS 與資產。舊漁港作品保留原路徑。
+1. 新作品放在 `scenes/<scene-id>/<model-id>/index.html`，同目錄放作品的 JS、CSS 與資產。各版本的附屬檔案留在自己的資料夾；確定共用的函式庫才放在 `vendor/`。
 2. 新場景在 [`prompts/`](prompts/) 新增繁中 Markdown 題面，附上來源和授權。如果只為既有場景新增一個模型，不必複製題面。
-3. 在 [`catalog.js`](catalog.js) 登錄模型與場景。在該場景的 `entries` 中，將模型 ID 對應到作品入口；模型已存在就沿用原 ID。設定 `defaultModel` 決定該場景的預設版本。
+3. 在 [`catalog.js`](catalog.js) 登錄模型與場景。在該場景的 `models` 中列出已完成的模型 ID；模型已存在就沿用原 ID。不需另外填作品路徑。設定 `defaultModel` 決定該場景的預設版本。
 4. 執行 `node --test tests/catalog.test.cjs` 檢查配置。展示頁會自動依目錄列出新作品，不用修改介面。
 
-分享連結用 `#<scene-id>/<model-id>`，例如 `#harbor/sol-6-2`、`#stargazing-studio/dot`。舊漁港錨點（例如 `#dot`、`#astra-6-3`）仍可開啟；請勿更改既有 ID。
+分享連結用 `#<scene-id>/<model-id>`，例如 `#harbor/sol-6-2`、`#stargazing-studio/dot`。舊漁港錨點（例如 `#dot`、`#astra-6-3`）仍可開啟。在目前的 GitHub Pages 站址下，舊漁港資料夾的作品直連，也會由相容頁轉至新位置；請勿更改既有 ID。
 
 兩份題面出自 [AI All-Round Bench](https://github.com/Wendystar0628/AI-All-Round-Bench)，依 [MIT 授權](prompts/LICENSE) 收錄。

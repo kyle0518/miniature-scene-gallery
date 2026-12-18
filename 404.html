@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>找不到場景｜微縮場景展廳</title>
+  <style>
+    :root { background: #fafaf4; color: #204f44; font: 500 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 32em; margin: 16vh auto 0; padding: 0 18px; }
+    a { color: #265c52; }
+  </style>
+  <script>
+    // Old standalone harbor URLs used the model display name as a root folder.
+    // Keep these published links working even though the root folders are gone.
+    const legacyFolders = {
+      "6.3 Astra": "astra-6-3",
+      "6.2 Astra": "astra-6-2",
+      "6.2 Sol": "sol-6-2",
+      "6.1 Terra": "terra-6-1",
+      "6.1 Sol": "sol-6-1",
+      "6 Sol": "sol-6",
+      "6 Luna": "luna-6",
+      "6 Astra": "astra-6",
+      "5.6 Luna": "luna-5-6",
+      "dot": "dot"
+    };
+    const destination = new URL(window.location.href);
+    const parts = destination.pathname.split('/');
+    const tail = parts.at(-1);
+    if (tail === '' || tail === 'index.html') parts.pop();
+    const folder = parts.pop();
+    let decoded;
+    try { decoded = decodeURIComponent(folder || ''); } catch {}
+    // A standalone legacy folder was always directly under the site root,
+    // or under one Pages project segment. Never redirect a missing modern scene.
+    if (parts.length <= 2 && Object.hasOwn(legacyFolders, decoded)) {
+      destination.pathname = parts.join('/') + '/scenes/harbor/' + legacyFolders[decoded] + '/index.html';
+      window.location.replace(destination.href);
+    }
+  </script>
+</head>
+<body>
+  <h1>找不到這個場景</h1>
+  <p>請回到<a href="https://kyle0518.github.io/miniature-scene-gallery/">微縮場景展廳</a>選擇場景與版本。</p>
+</body>
+</html>

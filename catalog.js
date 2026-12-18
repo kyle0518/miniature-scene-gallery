@@ -1,5 +1,5 @@
-// Models are defined once and may appear under multiple independent scenes.
-// Only entries listed under a scene are offered in that scene's version menu.
+// Define a model once, then list its ID for each scene it has implemented.
+// Every listed scene/model pair lives at scenes/<scene-id>/<model-id>/index.html.
 const galleryCatalog = {
   "models": [
     {
@@ -58,27 +58,27 @@ const galleryCatalog = {
       "title": "太陽雨漁港",
       "prompt": "sunshower-harbor.zh-Hant.md",
       "defaultModel": "astra-6-3",
-      "entries": {
-        "astra-6-3": "6.3 Astra/index.html",
-        "astra-6-2": "6.2 Astra/index.html",
-        "sol-6-2": "6.2 Sol/index.html",
-        "terra-6-1": "6.1 Terra/index.html",
-        "sol-6-1": "6.1 Sol/index.html",
-        "sol-6": "6 Sol/index.html",
-        "luna-6": "6 Luna/index.html",
-        "astra-6": "6 Astra/index.html",
-        "luna-5-6": "5.6 Luna/index.html",
-        "dot": "dot/index.html"
-      }
+      "models": [
+        "astra-6-3",
+        "astra-6-2",
+        "sol-6-2",
+        "terra-6-1",
+        "sol-6-1",
+        "sol-6",
+        "luna-6",
+        "astra-6",
+        "luna-5-6",
+        "dot"
+      ]
     },
     {
       "id": "stargazing-studio",
       "title": "秋庭觀星畫室",
       "prompt": "autumn-stargazing-studio.zh-Hant.md",
       "defaultModel": "dot",
-      "entries": {
-        "dot": "scenes/stargazing-studio/dot/index.html"
-      }
+      "models": [
+        "dot"
+      ]
     }
   ]
 };
