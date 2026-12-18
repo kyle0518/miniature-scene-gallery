@@ -76,6 +76,7 @@ const galleryCatalog = {
       "title": "秋庭觀星畫室",
       "prompt": "autumn-stargazing-studio.zh-Hant.md",
       "defaultModel": "dot",
+      "revisions": { "dot": "2531a48" },
       "models": [
         "dot"
       ]
