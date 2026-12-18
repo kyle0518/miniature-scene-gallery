@@ -1,8 +1,27 @@
-# Sunshower Harbor · 太陽雨漁港
+# 微縮場景展廳 · Miniature Scene Gallery
 
-**[開啟 Live Demo](https://kyle0518.github.io/sunshower-harbor-demo/)**
+**[開啟展示](https://kyle0518.github.io/miniature-scene-gallery/)**
 
-在頁面上方切換版本，從不同角度探索太陽雨中的立體漁港。
+先選場景，再選模型。可拖曳旋轉視角、用滾輪縮放，並下載目前場景的提示詞或把作品單獨開在新分頁。
 
-- **拖曳**旋轉視角，**滾輪**縮放。
-- 按 **Space** 開始或停止自動導覽，按 **Home** 回到初始視角。
+| 場景 | 展示 | 繁中提示詞 |
+| --- | --- | --- |
+| 太陽雨漁港 | 原有 10 個版本，含 Dot | [太陽雨中的小漁港堤岸](prompts/sunshower-harbor.zh-Hant.md) |
+| 秋庭觀星畫室 | Dot 互動預覽，可切換全景、畫室、神社和水池 | [秋日神社旁的觀星畫室](prompts/autumn-stargazing-studio.zh-Hant.md) |
+
+## 在本機開啟
+
+在專案根目錄執行 `python3 -m http.server 8000`，再開啟 [本機展示](http://localhost:8000/)。GitHub Pages 使用同一份靜態檔案，不需要另外部署後端。太陽雨漁港的既有版本可點一下場景後使用 **Space** 自動導覽、**Home** 回到預設視角（依版本支援）。
+
+## 新增場景或模型
+
+所有作品以 **場景 × 模型** 登錄。同一模型可以展示多個場景；同一場景下各模型的作品分開放置，共用一份題面。
+
+1. 新作品放在 `scenes/<scene-id>/<model-id>/index.html`，同目錄放作品的 JS、CSS 與資產。舊漁港作品保留原路徑。
+2. 新場景在 [`prompts/`](prompts/) 新增繁中 Markdown 題面，附上來源和授權。如果只為既有場景新增一個模型，不必複製題面。
+3. 在 [`catalog.js`](catalog.js) 登錄模型與場景。在該場景的 `entries` 中，將模型 ID 對應到作品入口；模型已存在就沿用原 ID。設定 `defaultModel` 決定該場景的預設版本。
+4. 執行 `node --test tests/catalog.test.cjs` 檢查配置。展示頁會自動依目錄列出新作品，不用修改介面。
+
+分享連結用 `#<scene-id>/<model-id>`，例如 `#harbor/sol-6-2`、`#stargazing-studio/dot`。舊漁港錨點（例如 `#dot`、`#astra-6-3`）仍可開啟；請勿更改既有 ID。
+
+兩份題面出自 [AI All-Round Bench](https://github.com/Wendystar0628/AI-All-Round-Bench)，依 [MIT 授權](prompts/LICENSE) 收錄。
