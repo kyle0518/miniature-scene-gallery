@@ -39,7 +39,7 @@ function selectVersion() {
 
   if (activeScene !== scene) {
     versionSelect.replaceChildren(...models.filter(model => hasModel(scene,model.id)).map(model =>
-      option(model.released ? model.name + ' · ' + model.released : model.name,model.id)
+      option(scene.modelLabels?.[model.id] ?? (model.released ? model.name + ' · ' + model.released : model.name), model.id)
     ));
     versionSelect.disabled = versionSelect.options.length === 1;
   }
