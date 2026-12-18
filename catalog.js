@@ -76,10 +76,8 @@ const galleryCatalog = {
       "title": "秋庭觀星畫室",
       "prompt": "autumn-stargazing-studio.zh-Hant.md",
       "defaultModel": "dot",
-      "modelLabels": { "terra-6-1": "6.1 Terra Ultra" },
       "models": [
-        "dot",
-        "terra-6-1"
+        "dot"
       ]
     }
   ]
