@@ -77,7 +77,8 @@ const galleryCatalog = {
       "prompt": "autumn-stargazing-studio.zh-Hant.md",
       "defaultModel": "dot",
       "models": [
-        "dot"
+        "dot",
+        "terra-6-1"
       ]
     }
   ]
